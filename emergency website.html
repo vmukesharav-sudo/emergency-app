@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SafeTap - Wireframe Prototype</title>
+<style>
+  :root{--bg:#f3f4f6;--card:#fff;--accent:#ef4444;--muted:#6b7280}
+  body{font-family:Inter,system-ui,Arial;background:var(--bg);margin:0;color:#0f172a}
+  .wrap{max-width:420px;margin:18px auto;padding:12px}
+  header{display:flex;align-items:center;gap:12px}
+  .logo{width:48px;height:48px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+  h1{font-size:18px;margin:0}
+  .screen{background:var(--card);border-radius:12px;padding:18px;margin-top:14px;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+  .sos-btn{width:220px;height:220px;border-radius:50%;background:linear-gradient(180deg,#ff6b6b,#ef4444);display:flex;align-items:center;justify-content:center;margin:20px auto;color:#fff;font-size:28px;font-weight:800;box-shadow:0 12px 30px rgba(239,68,68,0.24)}
+  .small{color:var(--muted);font-size:14px;text-align:center;margin-top:6px}
+  .row{display:flex;gap:8px;justify-content:center;margin-top:12px}
+  .btn{padding:10px 14px;border-radius:10px;background:#eef2f5;border:1px solid #e6eef7;color:#0b1220;text-decoration:none}
+  .link{color:var(--accent);text-decoration:none;font-weight:700}
+  .card-item{display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:8px;background:#fafafa;margin-top:10px}
+  .map{height:240px;background:linear-gradient(180deg,#e6f0ff,#fff);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+  footer{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
+  a.fake{display:inline-block;margin-top:8px;color:var(--accent);font-weight:700}
+  /* small screens */
+  @media (max-width:420px){.wrap{margin:8px}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">ST</div>
+      <div>
+        <h1>SafeTap — Wireframe Prototype</h1>
+        <div class="small">Clickable local prototype (no external links)</div>
+      </div>
+    </header>
+
+    <!-- Home / SOS Screen -->
+    <div class="screen" id="home">
+      <h2 style="margin:0">Home — SOS</h2>
+      <div class="sos-btn" onclick="goto('confirm')">SOS</div>
+      <div class="small">Tap to send instant SOS. Long-press for silent alert.</div>
+      <div class="row">
+        <a class="btn" href="#" onclick="goto('contacts')">Contacts</a>
+        <a class="btn" href="#" onclick="goto('map')">Live Location</a>
+        <a class="btn" href="#" onclick="goto('settings')">Settings</a>
+      </div>
+    </div>
+
+    <!-- Confirmation Screen -->
+    <div class="screen" id="confirm" style="display:none">
+      <h2 style="margin:0">Confirm SOS</h2>
+      <p class="small">Sending emergency alert in <strong id="count">3</strong> seconds. Tap cancel to abort.</p>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:12px">
+        <a class="btn" href="#" onclick="cancel()">Cancel</a>
+        <a class="link" href="#" onclick="send()">Force Send Now</a>
+      </div>
+    </div>
+
+    <!-- Alert Sent -->
+    <div class="screen" id="sent" style="display:none">
+      <h2 style="margin:0">Alert Sent</h2>
+      <div class="card-item">
+        <div>
+          <div style="font-weight:700">3 Contacts Notified</div>
+          <div class="small">Live tracking active</div>
+        </div>
+        <div>
+          <a class="btn" href="#" onclick="goto('map')">View</a>
+        </div>
+      </div>
+      <div style="margin-top:14px">
+        <a class="link" href="#" onclick="goto('home')">Back to Home</a>
+      </div>
+    </div>
+
+    <!-- Contacts -->
+    <div class="screen" id="contacts" style="display:none">
+      <h2 style="margin:0">Emergency Contacts</h2>
+      <div class="card-item"><div>Primary: Mom</div><div>+91 98xxxxxx</div></div>
+      <div class="card-item"><div>Friend: Ravi</div><div>+91 97xxxxxx</div></div>
+      <div class="card-item"><div>Neighbor</div><div>+91 96xxxxxx</div></div>
+      <div style="margin-top:12px"><a class="btn" href="#" onclick="goto('add')">Add New Contact</a></div>
+    </div>
+
+    <!-- Map -->
+    <div class="screen" id="map" style="display:none">
+      <h2 style="margin:0">Live Location</h2>
+      <div class="map">[ MAP VIEW ]</div>
+      <div class="small" style="margin-top:8px">Lat: xx.xxxx • Long: yy.yyyy • Accuracy: High</div>
+      <div style="margin-top:12px"><a class="btn" href="#" onclick="goto('home')">Back</a></div>
+    </div>
+
+    <!-- Settings -->
+    <div class="screen" id="settings" style="display:none">
+      <h2 style="margin:0">Settings</h2>
+      <div class="card-item"><div>Countdown</div><div>3s</div></div>
+      <div class="card-item"><div>Auto Call</div><div>Enabled</div></div>
+      <div class="card-item"><div>Silent Mode</div><div>Off</div></div>
+      <div style="margin-top:12px"><a class="btn" href="#" onclick="goto('home')">Back</a></div>
+    </div>
+
+    <!-- Add Contact -->
+    <div class="screen" id="add" style="display:none">
+      <h2 style="margin:0">Add Contact</h2>
+      <p class="small">Name • Phone</p>
+      <div style="margin-top:10px"><a class="btn" href="#" onclick="goto('contacts')">Save</a></div>
+    </div>
+
+    <footer>
+      <div>Prototype created for PRD — SafeTap</div>
+      <div style="margin-top:6px"><a class="fake" href="#" onclick="download()">Download Prototype ZIP</a></div>
+    </footer>
+  </div>
+
+<script>
+let timer = null;
+function goto(id){
+  const screens = ['home','confirm','sent','contacts','map','settings','add'];
+  screens.forEach(s => document.getElementById(s).style.display = (s===id ? 'block' : 'none'));
+  if(id==='confirm'){
+    startCountdown();
+  } else {
+    stopCountdown();
+  }
+}
+function startCountdown(){
+  let c = 3;
+  document.getElementById('count').innerText = c;
+  timer = setInterval(()=>{ c--; document.getElementById('count').innerText = c; if(c<=0){ clearInterval(timer); send(); } }, 1000);
+}
+function stopCountdown(){ if(timer) clearInterval(timer); timer = null; document.getElementById('count').innerText = '3'; }
+function cancel(){ stopCountdown(); goto('home'); }
+function send(){ stopCountdown(); goto('sent'); setTimeout(()=>{ alert('Simulated: SMS/WhatsApp sent to contacts. Live tracking active.'); },400); }
+function download(){
+  window.location.href = '/downloads/SafeTap_wireframe.zip';
+}
+</script>
+</body>
+</html>
